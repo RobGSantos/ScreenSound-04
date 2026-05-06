@@ -1,0 +1,55 @@
+﻿
+using System.Text.Json.Serialization;
+
+namespace ScreenSound_04.Modelos;
+
+internal class Musica
+{
+    [JsonPropertyName("song")]
+    public string? Nome { get; set; }
+
+    [JsonPropertyName("artist")]
+    public string? Artista { get; set; }
+
+    [JsonPropertyName("duration_ms")]
+    public int Duracao { get; set; }
+
+    [JsonPropertyName("genre")]
+    public string? Genero { get; set; }
+
+    [JsonPropertyName("year")]
+    public string? AnoString { get; internal set; }
+
+    [JsonInclude]
+    [JsonPropertyName("key")]
+    private int Key { get; set; }
+
+    public string Tonalidade => Key switch
+    {
+        0 => "C",
+        1 => "C#",
+        2 => "D",
+        3 => "D#",
+        4 => "E",
+        5 => "F",
+        6 => "F#",
+        7 => "G",
+        8 => "G#",
+        9 => "A",
+        10 => "A#",
+        11 => "B",
+        _ => "Desconhecida"
+    };
+
+    public void ExibirDetalhesDaMusica()
+    {
+        Console.WriteLine();
+        Console.WriteLine($"Artista: {Artista}");
+        Console.WriteLine($"Nome: {Nome}");
+        Console.WriteLine($"Duracao: {Duracao / 1000}");
+        Console.WriteLine($"Geneno: {Genero}");
+        Console.WriteLine($"Key: {Key}");
+        Console.WriteLine($"Tonalidade: {Tonalidade}");
+    }
+
+}
